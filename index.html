@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>そばにし邑 | 手打ち蕎麦・大阪 谷町六丁目</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark:     #000000;
+      --bg-dark-alt: #0a0a0a;
+      --gold:        #c8aa64;
+      --gold-light:  #dfc994;
+      --text-light:  #f0ebe0;
+      --text-muted:  #9e9485;
+      --white:       #ffffff;
+      --serif:       'Noto Serif JP', serif;
+      --sans:        'Noto Sans JP', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Utility ===== */
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      line-height: 1.5;
+      color: var(--bg-dark);
+    }
+
+    .section-title--light {
+      color: var(--text-light);
+    }
+
+    .divider {
+      display: block;
+      width: 2.5rem;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.25rem 0 1.75rem;
+    }
+
+    /* ===== Navigation ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      transition: background 0.4s ease, padding 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 0.85rem 3rem;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: var(--text-light);
+      text-decoration: none;
+      opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+
+    /* ===== Hero ===== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .swiper {
+      width: 100%;
+      height: 100%;
+    }
+
+    .swiper-slide {
+      position: relative;
+    }
+
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.35) 0%,
+        rgba(0, 0, 0, 0.55) 50%,
+        rgba(0, 0, 0, 0.80) 100%
+      );
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-small {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+
+    .hero-sub {
+      font-family: var(--serif);
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: var(--text-light);
+      opacity: 0.85;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-location {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-light);
+      opacity: 0.7;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      opacity: 0.6;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 3rem;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 0.9; transform: scaleY(1.1); }
+    }
+
+    /* Swiper custom pagination */
+    .swiper-pagination-bullet {
+      background: var(--gold) !important;
+      opacity: 0.4 !important;
+      width: 6px !important;
+      height: 6px !important;
+    }
+
+    .swiper-pagination-bullet-active {
+      opacity: 1 !important;
+      width: 24px !important;
+      border-radius: 3px !important;
+    }
+
+    /* ===== About ===== */
+    #about {
+      background: var(--white);
+      padding: 7rem 2rem;
+    }
+
+    .about-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .about-inner .section-title {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    .about-body {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 2.1;
+      color: #3a3530;
+    }
+
+    .about-ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .about-ornament::before,
+    .about-ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #d8cfc4;
+    }
+
+    .about-ornament-icon {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== Kodawari ===== */
+    #kodawari {
+      background: var(--bg-dark-alt);
+      padding: 7rem 2rem;
+    }
+
+    .kodawari-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .kodawari-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .kodawari-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .kodawari-card {
+      border: 1px solid rgba(200, 170, 100, 0.2);
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .kodawari-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(200,170,100,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .kodawari-card:hover {
+      border-color: rgba(200, 170, 100, 0.5);
+      transform: translateY(-4px);
+    }
+
+    .kodawari-kanji {
+      font-family: var(--serif);
+      font-size: 4rem;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .kodawari-title {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--text-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .kodawari-desc {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    /* ===== Oshinagaki ===== */
+    #oshinagaki {
+      background: var(--bg-dark);
+      padding: 7rem 2rem;
+      position: relative;
+    }
+
+    #oshinagaki::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    .oshinagaki-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .oshinagaki-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .oshinagaki-header .divider {
+      margin: 1.25rem auto 1.75rem;
+    }
+
+    .menu-list {
+      border-top: 1px solid rgba(200,170,100,0.15);
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid rgba(200,170,100,0.1);
+      gap: 1rem;
+    }
+
+    .menu-item-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .menu-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: var(--text-light);
+    }
+
+    .menu-note {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .menu-dots {
+      flex: 1;
+      height: 1px;
+      background: repeating-linear-gradient(
+        to right,
+        rgba(200,170,100,0.2) 0px,
+        rgba(200,170,100,0.2) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      margin: 0 1rem;
+      align-self: center;
+    }
+
+    .menu-price {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--gold);
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
+
+    .menu-note-bottom {
+      text-align: right;
+      margin-top: 1rem;
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== Store Info ===== */
+    #storeinfo {
+      background: var(--white);
+      padding: 7rem 2rem;
+    }
+
+    .storeinfo-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .storeinfo-left .section-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    }
+
+    .info-table {
+      width: 100%;
+      margin-top: 2rem;
+      border-collapse: collapse;
+    }
+
+    .info-table tr {
+      border-bottom: 1px solid #ede8df;
+    }
+
+    .info-table th {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-align: left;
+      padding: 1rem 1.5rem 1rem 0;
+      white-space: nowrap;
+      vertical-align: top;
+    }
+
+    .info-table td {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: #3a3530;
+      padding: 1rem 0;
+      line-height: 1.7;
+    }
+
+    .badge-preparing {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      border: 1px solid #d0c8bc;
+      padding: 0.15rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    .storeinfo-map {
+      background: #f3ede4;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e2d9cc;
+    }
+
+    .map-placeholder {
+      text-align: center;
+    }
+
+    .map-placeholder p {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: #9e9485;
+      margin-top: 0.5rem;
+    }
+
+    .map-icon {
+      font-size: 2rem;
+      color: #c5b99a;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #000000;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(200,170,100,0.1);
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-sub {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-nav a {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover {
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: rgba(158,148,133,0.4);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      nav.scrolled {
+        padding: 0.75rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .kodawari-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .storeinfo-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .footer-nav {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #about, #kodawari, #oshinagaki, #storeinfo {
+        padding: 5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">そばにし邑</a>
+    <ul class="nav-links">
+      <li><a href="#about">について</a></li>
+      <li><a href="#kodawari">こだわり</a></li>
+      <li><a href="#oshinagaki">おしながき</a></li>
+      <li><a href="#storeinfo">店舗情報</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="swiper hero-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img src="soba1.PNG" alt="そばにし邑 蕎麦1" />
+        </div>
+        <div class="swiper-slide">
+          <img src="soba2.PNG" alt="そばにし邑 蕎麦2" />
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-small">Tsuchiura Handmade Soba</span>
+      <h1 class="hero-title">そばにし邑</h1>
+      <p class="hero-sub">手打ち蕎麦と、静かな時間</p>
+      <p class="hero-location">大阪・谷町六丁目</p>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <span class="scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="about-inner">
+      <span class="section-label">About</span>
+      <h2 class="section-title">一椀に込めた、職人の仕事</h2>
+      <span class="divider" style="background:#c8aa64;"></span>
+      <div class="about-ornament">
+        <span class="about-ornament-icon">&#65381;</span>
+      </div>
+      <div class="about-body">
+        <p>
+          大阪の中心部、歴史と静けさが交差する谷町六丁目。<br />
+          古い街並みが残るこの地に、「そばにし邑」は静かに暖簾を掲げています。
+        </p>
+        <br />
+        <p>
+          石臼で挽いた国産そば粉を、その日の湿度と気温を見極めながら丁寧に打つ。<br />
+          余計なものを削ぎ落とし、蕎麦そのものの香りと甘みを一椀に閉じ込める。<br />
+          それが、当店の変わらぬ仕事です。
+        </p>
+        <br />
+        <p>
+          喧騒から一歩離れた空間で、ゆっくりとした時の流れに身を委ねてください。<br />
+          蕎麦前から〆の一杯まで、谷町の静謐をともにお楽しみいただければ幸いです。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kodawari -->
+  <section id="kodawari">
+    <div class="kodawari-inner">
+      <div class="kodawari-header">
+        <span class="section-label">Our Philosophy</span>
+        <h2 class="section-title section-title--light">三つの、こだわり</h2>
+      </div>
+      <div class="kodawari-grid">
+        <div class="kodawari-card">
+          <div class="kodawari-kanji">打</div>
+          <div class="kodawari-title">手打ちの技</div>
+          <p class="kodawari-desc">
+            毎朝、職人が石臼で挽きたてのそば粉を丁寧に打ち上げます。<br />
+            その日の気候に合わせた加水で、つなぎを極力少なく、香り高い十割に近い蕎麦を目指しています。
+          </p>
+        </div>
+        <div class="kodawari-card">
+          <div class="kodawari-kanji">出</div>
+          <div class="kodawari-title">だしの深み</div>
+          <p class="kodawari-desc">
+            本枯れ節と利尻昆布を合わせた返しは、数日かけて丁寧に仕上げます。<br />
+            蕎麦の風味を引き立てるよう、甘さを抑えた辛口のつゆに仕立てています。
+          </p>
+        </div>
+        <div class="kodawari-card">
+          <div class="kodawari-kanji">旬</div>
+          <div class="kodawari-title">旬の素材</div>
+          <p class="kodawari-desc">
+            季節ごとに産地を選び、その時期に最も美味しいそば粉を仕入れます。<br />
+            天ぷらの素材も旬のものを中心に。自然の恵みをそのまま器に盛ります。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oshinagaki -->
+  <section id="oshinagaki">
+    <div class="oshinagaki-inner">
+      <div class="oshinagaki-header">
+        <span class="section-label">Menu</span>
+        <h2 class="section-title section-title--light">おしながき</h2>
+        <span class="divider" style="margin: 1.25rem auto 0;"></span>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <span class="menu-name">もりそば</span>
+            <span class="menu-note">せいろに盛った、定番のざる蕎麦</span>
+          </div>
+          <span class="menu-dots"></span>
+          <span class="menu-price">○○○円</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <span class="menu-name">かけそば</span>
+            <span class="menu-note">温かい一番だしのつゆで</span>
+          </div>
+          <span class="menu-dots"></span>
+          <span class="menu-price">○○○円</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <span class="menu-name">天ざる</span>
+            <span class="menu-note">旬の野菜と海老天の盛り合わせ</span>
+          </div>
+          <span class="menu-dots"></span>
+          <span class="menu-price">○○○円</span>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-left">
+            <span class="menu-name">鴨せいろ</span>
+            <span class="menu-note">鴨の旨みを活かした温かいつゆで</span>
+          </div>
+          <span class="menu-dots"></span>
+          <span class="menu-price">○○○円</span>
+        </div>
+      </div>
+      <p class="menu-note-bottom">※ 価格はすべて税込です</p>
+    </div>
+  </section>
+
+  <!-- Store Info -->
+  <section id="storeinfo">
+    <div class="storeinfo-inner">
+      <div class="storeinfo-left">
+        <span class="section-label">Access</span>
+        <h2 class="section-title">店舗情報</h2>
+        <span class="divider" style="background:#c8aa64;"></span>
+        <table class="info-table">
+          <tr>
+            <th>住所</th>
+            <td>大阪府大阪市中央区<br />谷町六丁目 ○-○-○</td>
+          </tr>
+          <tr>
+            <th>アクセス</th>
+            <td>大阪メトロ谷町線<br />「谷町六丁目」駅 徒歩○分</td>
+          </tr>
+          <tr>
+            <th>営業時間</th>
+            <td><span class="badge-preparing">準備中</span></td>
+          </tr>
+          <tr>
+            <th>定休日</th>
+            <td><span class="badge-preparing">準備中</span></td>
+          </tr>
+          <tr>
+            <th>席数</th>
+            <td>カウンター ○席 / テーブル ○席</td>
+          </tr>
+          <tr>
+            <th>お問合せ</th>
+            <td>準備中</td>
+          </tr>
+        </table>
+      </div>
+      <div class="storeinfo-map">
+        <div class="map-placeholder">
+          <div class="map-icon">&#x1F5FA;</div>
+          <p>MAP</p>
+          <p style="font-size:0.65rem; margin-top:0.25rem;">谷町六丁目</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">そばにし邑</div>
+    <div class="footer-sub">Handmade Soba &nbsp;|&nbsp; Tanimachi 6-chome, Osaka</div>
+    <ul class="footer-nav">
+      <li><a href="#about">について</a></li>
+      <li><a href="#kodawari">こだわり</a></li>
+      <li><a href="#oshinagaki">おしながき</a></li>
+      <li><a href="#storeinfo">店舗情報</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2024 そばにし邑. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    // Swiper
+    const heroSwiper = new Swiper('.hero-swiper', {
+      loop: true,
+      speed: 1200,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      effect: 'fade',
+      fadeEffect: {
+        crossFade: true,
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+    });
+
+    // Nav scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    const fadeTargets = document.querySelectorAll(
+      '.about-inner, .kodawari-card, .menu-item, .storeinfo-inner'
+    );
+
+    fadeTargets.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
